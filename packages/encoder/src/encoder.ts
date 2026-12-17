@@ -207,7 +207,7 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 	sceneBus.connect(mixNode);
 
 	let sampleIndex = 0;
-	let audioSourcePromise: Promise<void> | null = null;
+	let audioSourcePromise: Promise<unknown> = Promise.resolve();
 
 	const allAudioReceived = Promise.withResolvers<void>();
 
@@ -232,9 +232,14 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 			sampleRate,
 			timestamp: sampleIndex / sampleRate,
 		});
-		audioSourcePromise = audioSource.add(audioSample).finally(() => {
-			audioSample.close();
-		});
+		// Chained rather than replaced, so a sample the encoder rejected is
+		// still the one the frame loop awaits next, not an unhandled rejection.
+		audioSourcePromise = Promise.all([
+			audioSourcePromise,
+			audioSource.add(audioSample).finally(() => {
+				audioSample.close();
+			}),
+		]);
 
 		sampleIndex += sampleCount;
 	};
@@ -263,7 +268,6 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 			for (let frame = 0; frame < totalFrames; frame++) {
 				if (canceled) {
 					await output.cancel();
-					Atomics.store(sharedUint32Array, 0, 2 ** 31 - 1);
 					return { type: 'canceled' };
 				}
 
@@ -342,13 +346,20 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 				data: await buffer.close(containerFormat),
 			};
 		} catch (e) {
+			// Canceled as a cancel is: the audio the sink still hands over is
+			// then dropped, not added to a file that is no longer being written.
+			await output.cancel();
 			return {
 				type: 'error',
 				error: e instanceof Error ? e : new Error('Unknown error'),
 			};
 		} finally {
 			// The world, its canvas and the decoders opened in it are the
-			// caller's to release; only the worklet is this encode's.
+			// caller's to release; only the worklet is this encode's. However
+			// the encode ended, the offline render may still be running: its
+			// sink would wait forever for frames that are no longer counted,
+			// busy on the audio thread, and the next export would hang.
+			Atomics.store(sharedUint32Array, 0, 2 ** 31 - 1);
 			URL.revokeObjectURL(audioWorkletUrl);
 		}
 	};
