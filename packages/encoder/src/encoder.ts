@@ -207,12 +207,23 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 	sceneBus.connect(mixNode);
 
 	let sampleIndex = 0;
-	let audioSourcePromise: Promise<void> | null = null;
+	// Settles once every sample handed over so far has been added, and never
+	// rejects: the sink hands audio over between the frame loop's awaits, so
+	// the first error the encoder gives is kept here and thrown from there.
+	let audioSourcePromise = Promise.resolve();
+	let audioSourceError: unknown = null;
+	const audioSamplesAdded = async () => {
+		await audioSourcePromise;
+		if (audioSourceError !== null) throw audioSourceError;
+	};
+	// Set once render returns: audio the sink still hands over is dropped,
+	// not added to an output that will not be finalized.
+	let ended = false;
 
 	const allAudioReceived = Promise.withResolvers<void>();
 
 	sinkNode.port.onmessage = event => {
-		if (output?.state === 'canceled') {
+		if (ended || output?.state === 'canceled') {
 			return;
 		}
 
@@ -232,9 +243,15 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 			sampleRate,
 			timestamp: sampleIndex / sampleRate,
 		});
-		audioSourcePromise = audioSource.add(audioSample).finally(() => {
-			audioSample.close();
-		});
+		const added = audioSource
+			.add(audioSample)
+			.catch((error: unknown) => {
+				audioSourceError ??= error;
+			})
+			.finally(() => {
+				audioSample.close();
+			});
+		audioSourcePromise = audioSourcePromise.then(() => added);
 
 		sampleIndex += sampleCount;
 	};
@@ -263,7 +280,6 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 			for (let frame = 0; frame < totalFrames; frame++) {
 				if (canceled) {
 					await output.cancel();
-					Atomics.store(sharedUint32Array, 0, 2 ** 31 - 1);
 					return { type: 'canceled' };
 				}
 
@@ -297,7 +313,7 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 				}
 
 				if (audioEnabled) {
-					await audioSourcePromise;
+					await audioSamplesAdded();
 
 					while (Atomics.load(sharedUint32Array, 0) > sampleRate && !audioRenderingDone) {
 						await new Promise(resolve => setTimeout(resolve, 0));
@@ -329,6 +345,7 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 
 				sinkNode.port.postMessage(null);
 				await allAudioReceived.promise;
+				await audioSamplesAdded();
 			}
 
 			console.info('Finalizing file');
@@ -348,7 +365,12 @@ export async function createEncoder(world: World, config: EncoderConfig) {
 			};
 		} finally {
 			// The world, its canvas and the decoders opened in it are the
-			// caller's to release; only the worklet is this encode's.
+			// caller's to release; only the worklet is this encode's. However
+			// the encode ended, the offline render may still be running: its
+			// sink would wait forever for frames that are no longer counted,
+			// busy on the audio thread, and the next export would hang.
+			ended = true;
+			Atomics.store(sharedUint32Array, 0, 2 ** 31 - 1);
 			URL.revokeObjectURL(audioWorkletUrl);
 		}
 	};
