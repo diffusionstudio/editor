@@ -3,31 +3,31 @@
 The voices [`elevenlabs-v3`](../models.md#voice) and [`elevenlabs-v4`](../models.md#voice) speak in: pass the id as `voice`. The prompt is the text to speak, up to 5,000 characters for v3 and 10,000 for v4; on v3, audio tags in brackets steer the delivery (`[whispers]`, `[laughs]`, `[excited]`).
 
 ```json
-{ "model": "elevenlabs-v3", "voice": "JBFqnCBsd6RMkjVDRZzb", "prompt": "[softly] Welcome back. Let's pick up where we left off." }
+{ "model": "elevenlabs-v3", "voice": "6WwXjDDEMyNmFG95zycZ", "prompt": "[softly] Welcome back. Let's pick up where we left off." }
 ```
 
 | `voice` | Name | Sounds |
 | --- | --- | --- |
-| `CwhRBWXzGAHq8TQ4Fs17` | Roger | Laid-back, casual, resonant. |
-| `EXAVITQu4vr4xnSDxMaL` | Sarah | Mature, reassuring, confident. |
-| `FGY2WhTYpPnrIDTdsKH5` | Laura | Enthusiast, quirky attitude. |
-| `IKne3meq5aSn9XLyUdCD` | Charlie | Deep, confident, energetic. |
-| `JBFqnCBsd6RMkjVDRZzb` | George | Warm, captivating storyteller. |
-| `N2lVS1w4EtoT3dr4eOWO` | Callum | Husky trickster. |
-| `SAz9YHcvj6GT2YYXdXww` | River | Relaxed, neutral, informative. |
-| `SOYHLrjzK2X1ezoPC6cr` | Harry | Fierce warrior. |
-| `TX3LPaxmHKxFdv7VOQHJ` | Liam | Energetic, social media creator. |
-| `Xb7hH8MSUJpSbSDYk0k2` | Alice | Clear, engaging educator. |
-| `XrExE9yKIg1WjnnlVkGX` | Matilda | Knowledgeable, professional. |
-| `bIHbv24MWmeRgasZH58o` | Will | Relaxed optimist. |
-| `cgSgspJ2msm6clMCkdW9` | Jessica | Playful, bright, warm. |
-| `cjVigY5qzO86Huf0OWal` | Eric | Smooth, trustworthy. |
+| `gOupLcAkjEnguROwi4oS` | Darian (replaces Roger) | Laid-back, casual, resonant. |
+| `OZ0L6eISlOejga3XjDFt` | Talia (replaces Sarah) | Mature, reassuring, confident. |
+| `WQP7cQUF5aAS6Axh5yaa` | Elara (replaces Laura) | Enthusiast, quirky attitude. |
+| `jSuBIjxMKhqIfb0wCK1F` | Baxter (replaces Charlie) | Deep, confident, energetic. |
+| `6WwXjDDEMyNmFG95zycZ` | Eldrin (replaces George) | Warm, captivating storyteller. |
+| `fs2OqxduwXgp9foh2xjK` | Callum | Husky trickster. |
+| `dvbL7qkNGZY1IqPGZAjM` | Elowen (replaces River) | Relaxed, neutral, informative. |
+| `10NkTYmU7tSz3Kkl3Lex` | Kaelen (replaces Harry) | Fierce warrior. |
+| `ktkP7Nsj67dw2zcplQYt` | Lawrence (replaces Liam) | Energetic, social media creator. |
+| `BFd5oBc2DDna33pSi4Gf` | Alicia (replaces Alice) | Clear, engaging educator. |
+| `QtY3JBOUKEB5xzrRfOKc` | Maisie (replaces Matilda) | Knowledgeable, professional. |
+| `7QN34D2r3hCNwbOYIeK0` | Warren (replaces Will) | Relaxed optimist. |
+| `g7LVvkPWALzPxOQbF6OE` | Jade (replaces Jessica) | Playful, bright, warm. |
+| `l7kNoIfnJKPg7779LI2t` | Eddie (replaces Eric) | Smooth, trustworthy. |
 | `hpp4J3VqNfWAUOO0d1Us` | Bella | Professional, bright, warm. |
-| `iP95p4xoKVk53GoZ742B` | Chris | Charming, down-to-earth. |
-| `nPczCjzI2devNBz1zQrb` | Brian | Deep, resonant, comforting. |
-| `onwK4e9ZLuTAKqWW03F9` | Daniel | Steady broadcaster. |
-| `pFZP5JQG7iQjIQuC4Bku` | Lily | Velvety actress. |
+| `AaOhDHYJ1XLZk74lXhdE` | Caleb (replaces Chris) | Charming, down-to-earth. |
+| `8dEUmyPMdDdK91vboYih` | Sawyer (replaces Brian) | Deep, resonant, comforting. |
+| `fnYMz3F5gMEDGMWcH1ex` | Finley (replaces Daniel) | Steady broadcaster. |
+| `22N9cF8z0o7y23njdyaY` | Florence (replaces Lily) | Velvety actress. |
 | `pNInz6obpgDQGcFmaJgB` | Adam | Dominant, firm. |
-| `pqHfZKP75CvOlQylNhV4` | Bill | Wise, mature, balanced. |
+| `FrS6cKLB1wg4WYgPa9GW` | Wyatt (replaces Bill) | Wise, mature, balanced. |
 | `wBXNqKUATyqu0RtYt25i` | Adam | Natural, versatile narrator. |
 | `YtJ0uNlI0V9EhriZURew` | Lyle | Smooth, laid-back storyteller. |
