@@ -40,7 +40,7 @@ Where a field takes a file (`images`, `startFrame`, `endFrame`, `image`, `video`
 diffusion generate flux-2-klein --prompt "A red fox at dawn, misty meadow, telephoto"
 diffusion generate nano-banana-pro --prompt "The fox in the forest" '{"images":[{"path":"./fox.png"},{"path":"./forest.jpg"}],"aspectRatio":"16:9"}'
 diffusion generate veo-3.1-fast --prompt "The fox turns and runs into the trees" '{"startFrame":{"path":"./fox.png"},"duration":6}' -o ./fox-run.mp4
-diffusion generate elevenlabs-v3 --prompt "Welcome back to the channel." '{"voice":"JBFqnCBsd6RMkjVDRZzb"}'
+diffusion generate elevenlabs-v3 --prompt "Welcome back to the channel." '{"voice":"6WwXjDDEMyNmFG95zycZ"}'
 diffusion generate bria-rmbg-2.0 '{"image":{"path":"./fox.png"}}'
 ```
 
