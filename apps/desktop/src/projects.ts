@@ -5,7 +5,7 @@
 import { app, dialog, shell, type BrowserWindow } from "electron";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { watch, type FSWatcher } from "node:fs";
+import { existsSync, watch, type FSWatcher } from "node:fs";
 import { cp, mkdir, readdir, readFile, realpath, rename, rm, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -1411,6 +1411,9 @@ export function watchProject(window: BrowserWindow | null, dir: string): void {
     if (path.startsWith(`${APP_DIR}/`) || path === APP_DIR) return;
     // Half a file by definition, and renamed away the moment it is whole.
     if (isTempPath(path)) return;
+    // Node ≥ 22 on macOS reports the watched folder itself under its own name
+    // (relative to its parent): that is not a file in the project.
+    if (path === basename(dir) && !existsSync(join(dir, filename))) return;
 
     const file = join(dir, filename);
     queue = queue
