@@ -49,6 +49,15 @@ import type { Entity } from "koota";
 const DEFAULT_DURATION = 1;
 const DEFAULT_DELAY = 0;
 
+type PhaseOption = "in" | "out";
+
+const PHASE_OPTIONS: PhaseOption[] = ["in", "out"];
+
+const PHASE_LABELS: Record<PhaseOption, string> = {
+  in: "In",
+  out: "Out",
+};
+
 // Stable identity, so a node without animations does not resample every tick.
 const NO_ANIMATIONS: Entity[] = [];
 
@@ -210,7 +219,9 @@ function AnimationInspector(props: AnimationInspectorProps) {
   const fps = () => frameRate()?.value ?? 30;
   const duration = createMemo(() => framesToSeconds(animation()?.duration ?? 0, fps()));
   const delay = createMemo(() => framesToSeconds(animation()?.delay ?? 0, fps()));
-  const isOut = createMemo(() => animation()?.phase === AnimationPhase.OUT);
+  const phase = createMemo<PhaseOption>(() =>
+    animation()?.phase === AnimationPhase.OUT ? "out" : "in",
+  );
 
   /**
    * The groups this node can play, plus whichever one holds the current
@@ -231,8 +242,9 @@ function AnimationInspector(props: AnimationInspectorProps) {
     editor.editProperty(props.animation, "type", next.name);
   };
 
-  const handlePhaseChange = (next: boolean) => {
-    editor.editProperty(props.animation, "phase", next ? "out" : false);
+  const handlePhaseChange = (next: PhaseOption | null) => {
+    if (next === null || next === phase()) return;
+    editor.editProperty(props.animation, "phase", next === "out" ? "out" : false);
   };
 
   const handleDurationChange = (seconds: number) => {
@@ -287,18 +299,18 @@ function AnimationInspector(props: AnimationInspectorProps) {
       <FloatingInspectorSeparator />
       <FloatingInspectorContent class="flex flex-col gap-2 p-4">
         <ControlRow label="Phase">
-          <Select<boolean>
-            value={isOut()}
-            onChange={(value) => value !== null && handlePhaseChange(value)}
-            options={[false, true]}
+          <Select<PhaseOption>
+            value={phase()}
+            onChange={handlePhaseChange}
+            options={PHASE_OPTIONS}
             itemComponent={(itemProps) => (
               <SelectItem item={itemProps.item}>
-                {itemProps.item.rawValue ? "Out" : "In"}
+                {PHASE_LABELS[itemProps.item.rawValue]}
               </SelectItem>
             )}
           >
             <SelectTrigger>
-              <SelectValue class="text-xs">{isOut() ? "Out" : "In"}</SelectValue>
+              <SelectValue class="text-xs">{PHASE_LABELS[phase()]}</SelectValue>
             </SelectTrigger>
             <SelectPortal>
               <SelectContent />
