@@ -1146,7 +1146,7 @@ function ModelMenu(props: ModelMenuProps) {
 }
 
 type VoiceMenuProps = {
-  options: { value: string; label: string; thumbnail: string; description: string; previewUrl?: string }[];
+  options: { value: string; label: string; thumbnail: string; description: string; previewUrl: string }[];
   value: Accessor<string>;
   onChange(value: string): void;
 }
@@ -1269,23 +1269,20 @@ function VoiceMenu(props: VoiceMenuProps) {
                     <div
                       class="group/thumb relative grid size-8 rounded-full overflow-hidden shrink-0 place-items-center"
                       onClick={(e) => {
-                        if (!option.previewUrl) return;
                         e.stopPropagation();
                         togglePreview(option.value);
                       }}
                     >
                       <img src={option.thumbnail} alt={option.label} class="w-full h-full object-cover" />
-                      <Show when={option.previewUrl}>
-                        <div
-                          class="absolute inset-0 grid place-items-center rounded-full bg-black/0 transition-colors group-hover/thumb:bg-black/60"
-                          classList={{ "bg-black/60": isPlaying() }}
-                        >
-                          <Icon
-                            name={isPlaying() ? "pause" : "play"}
-                            class={cx("text-white transition-opacity group-hover/thumb:opacity-100", isPlaying() ? "opacity-100" : "opacity-0")}
-                          />
-                        </div>
-                      </Show>
+                      <div
+                        class="absolute inset-0 grid place-items-center rounded-full bg-black/0 transition-colors group-hover/thumb:bg-black/60"
+                        classList={{ "bg-black/60": isPlaying() }}
+                      >
+                        <Icon
+                          name={isPlaying() ? "pause" : "play"}
+                          class={cx("text-white transition-opacity group-hover/thumb:opacity-100", isPlaying() ? "opacity-100" : "opacity-0")}
+                        />
+                      </div>
                     </div>
                     <div class="min-w-0 flex-1 text-muted-foreground">
                       <div

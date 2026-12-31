@@ -13,7 +13,6 @@ The voices [`elevenlabs-v3`](../models.md#voice) and [`elevenlabs-v4`](../models
 | `WQP7cQUF5aAS6Axh5yaa` | Elara | Crisp, professional narrator. |
 | `jSuBIjxMKhqIfb0wCK1F` | Baxter | Dry, calm Australian. |
 | `6WwXjDDEMyNmFG95zycZ` | Eldrin | Crisp British baritone. |
-| `fs2OqxduwXgp9foh2xjK` | Callum | Husky trickster. |
 | `dvbL7qkNGZY1IqPGZAjM` | Elowen | Upbeat, modern narrator. |
 | `10NkTYmU7tSz3Kkl3Lex` | Kaelen | Amateur warrior. |
 | `ktkP7Nsj67dw2zcplQYt` | Lawrence | Bright, informative. |

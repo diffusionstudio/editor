@@ -85,8 +85,8 @@ export const RESOLUTION_OPTIONS: { value: Resolution; label: string }[] = [
 /** The resolution a mode's models start at, when they offer it. */
 export const DEFAULT_RESOLUTION: Partial<Record<PromptMode, Resolution>> = { IMAGE: "1K", VIDEO: "720p" };
 
-/** A voice the prompt box offers, with a sample to preview it by where there is one. */
-export type VoiceOption = { value: string; label: string; thumbnail: string; description: string; previewUrl?: string };
+/** A voice the prompt box offers, with a sample to preview it by. */
+export type VoiceOption = { value: string; label: string; thumbnail: string; description: string; previewUrl: string };
 
 const voiceThumbnail = (n: number) => new URL(`../../assets/images/voice-thumbnails/${n % 18}.png`, import.meta.url).href;
 
@@ -125,12 +125,6 @@ export const ELEVENLABS_VOICE_OPTIONS: VoiceOption[] = [
     thumbnail: new URL("@/assets/images/voice-thumbnails/4.png", import.meta.url).href,
     description: "Crisp British baritone.",
     previewUrl: "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/6WwXjDDEMyNmFG95zycZ/RT3f2jFU3dCgQQwtz3dC.mp3",
-  },
-  {
-    value: "fs2OqxduwXgp9foh2xjK",
-    label: "Callum",
-    thumbnail: new URL("@/assets/images/voice-thumbnails/5.png", import.meta.url).href,
-    description: "Husky trickster.",
   },
   {
     value: "dvbL7qkNGZY1IqPGZAjM",
